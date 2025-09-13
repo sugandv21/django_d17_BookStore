@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Books - Online Bookstore{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Books</h1>
+    <small class="text-muted">Showing {{ page_obj.paginator.count }} results</small>
+  </div>
+
+  <!-- Filter / Search form -->
+  <form method="get" class="card card-body mb-4">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label visually-hidden" for="id_search">Search</label>
+        <input id="id_search" type="text" name="search" class="form-control" placeholder="Search title or author" value="{{ query.search|default:'' }}">
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label visually-hidden" for="id_category">Category</label>
+        <input id="id_category" type="text" name="category" class="form-control" placeholder="Category" value="{{ query.category|default:'' }}">
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label visually-hidden" for="id_author">Author</label>
+        <input id="id_author" type="text" name="author" class="form-control" placeholder="Author" value="{{ query.author|default:'' }}">
+      </div>
+
+      <div class="col-auto">
+        <label class="form-label visually-hidden" for="id_price_min">Min</label>
+        <input id="id_price_min" type="number" step="0.01" name="price_min" class="form-control" placeholder="Min price (₹)" value="{{ query.price_min|default:'' }}">
+      </div>
+
+      <div class="col-auto">
+        <label class="form-label visually-hidden" for="id_price_max">Max</label>
+        <input id="id_price_max" type="number" step="0.01" name="price_max" class="form-control" placeholder="Max price (₹)" value="{{ query.price_max|default:'' }}">
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label visually-hidden" for="id_ordering">Order</label>
+        <select id="id_ordering" name="ordering" class="form-select">
+          <option value="">-- Order By --</option>
+          <option value="-rating" {% if query.ordering == "-rating" %}selected{% endif %}>Rating (high → low)</option>
+          <option value="rating" {% if query.ordering == "rating" %}selected{% endif %}>Rating (low → high)</option>
+          <option value="-published_date" {% if query.ordering == "-published_date" %}selected{% endif %}>Newest</option>
+          <option value="published_date" {% if query.ordering == "published_date" %}selected{% endif %}>Oldest</option>
+        </select>
+      </div>
+
+      <div class="col-auto d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <a href="{% url 'book_list' %}" class="btn btn-outline-secondary">Reset</a>
+      </div>
+    </div>
+  </form>
+
+  <!-- Book list (cards) -->
+  <div class="row">
+    {% for book in page_obj %}
+      <div class="col-md-6">
+        <div class="card book-card mb-3 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title mb-1">
+              <a class="stretched-link text-decoration-none" href="{% url 'book_detail' book.pk %}">{{ book.title }}</a>
+            </h5>
+
+            <div class="mb-2">
+              <small class="text-muted">
+                <strong>Author:</strong> {{ book.author.name }}
+              </small>
+              <span class="badge bg-secondary ms-2">{{ book.category.name }}</span>
+            </div>
+
+            <p class="mb-2 text-truncate" style="max-width:100%">
+              {{ book.description|truncatechars:150 }}
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="fw-semibold">₹{{ book.price }}</span>
+                <small class="text-muted ms-2">• Rating: <span class="fw-medium">{{ book.rating }}</span></small>
+              </div>
+              <small class="text-muted">{{ book.published_date }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-warning mb-0">No books found.</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Numbered Pagination (preserves query params, shows ellipses when needed) -->
+  <nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center mt-4">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?{% for k,v in query.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}" aria-label="Previous">
+            <span aria-hidden="true">« Prev</span>
+          </a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">« Prev</span></li>
+      {% endif %}
+
+      {% with total=page_obj.paginator.num_pages current=page_obj.number %}
+        {% if total <= 7 %}
+          {# show all pages if small number #}
+          {% for p in page_obj.paginator.page_range %}
+            <li class="page-item {% if p == current %}active{% endif %}">
+              <a class="page-link" href="?{% for k,v in query.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ p }}">{{ p }}</a>
+            </li>
+          {% endfor %}
+        {% else %}
+          {# show first page if far from current #}
+          {% if current > 3 %}
+            <li class="page-item"><a class="page-link" href="?{% for k,v in query.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page=1">1</a></li>
+          {% endif %}
+
+          {% if current > 4 %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+          {% endif %}
+
+          {# pages around current (-2 .. +2) #}
+          {% for p in page_obj.paginator.page_range %}
+            {% if p >= current|add:-2 and p <= current|add:2 %}
+              <li class="page-item {% if p == current %}active{% endif %}">
+                <a class="page-link" href="?{% for k,v in query.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ p }}">{{ p }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+
+          {% if current < total|add:-3 %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+          {% endif %}
+
+          {% if current < total|add:-2 %}
+            <li class="page-item"><a class="page-link" href="?{% for k,v in query.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ total }}">{{ total }}</a></li>
+          {% endif %}
+        {% endif %}
+      {% endwith %}
+
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?{% for k,v in query.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}" aria-label="Next">
+            <span aria-hidden="true">Next »</span>
+          </a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Next »</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endblock %}

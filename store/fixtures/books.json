@@ -1,0 +1,219 @@
+[
+  {
+    "model": "store.author",
+    "pk": 1,
+    "fields": {
+      "name": "Jane Austen"
+    }
+  },
+  {
+    "model": "store.author",
+    "pk": 2,
+    "fields": {
+      "name": "George Orwell"
+    }
+  },
+  {
+    "model": "store.author",
+    "pk": 3,
+    "fields": {
+      "name": "J.K. Rowling"
+    }
+  },
+  {
+    "model": "store.author",
+    "pk": 4,
+    "fields": {
+      "name": "F. Scott Fitzgerald"
+    }
+  },
+  {
+    "model": "store.author",
+    "pk": 5,
+    "fields": {
+      "name": "J.R.R. Tolkien"
+    }
+  },
+  {
+    "model": "store.author",
+    "pk": 6,
+    "fields": {
+      "name": "Haruki Murakami"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Fiction"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Dystopian"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "Fantasy"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 4,
+    "fields": {
+      "name": "Classics"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 5,
+    "fields": {
+      "name": "Magical Realism"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 1,
+    "fields": {
+      "title": "Pride and Prejudice",
+      "author": 1,
+      "category": 1,
+      "description": "A classic romantic novel.",
+      "price": "829.17",
+      "rating": 4.6,
+      "published_date": "1813-01-28",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 2,
+    "fields": {
+      "title": "1984",
+      "author": 2,
+      "category": 2,
+      "description": "Dystopian social science fiction novel.",
+      "price": "1037.50",
+      "rating": 4.8,
+      "published_date": "1949-06-08",
+      "created_at": "2024-01-02T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 3,
+    "fields": {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "author": 3,
+      "category": 3,
+      "description": "The first book in the Harry Potter series.",
+      "price": "1327.17",
+      "rating": 4.9,
+      "published_date": "1997-06-26",
+      "created_at": "2024-01-03T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 4,
+    "fields": {
+      "title": "The Great Gatsby",
+      "author": 4,
+      "category": 4,
+      "description": "A portrait of the Jazz Age in all of its decadence.",
+      "price": "830.00",
+      "rating": 4.4,
+      "published_date": "1925-04-10",
+      "created_at": "2024-01-04T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 5,
+    "fields": {
+      "title": "The Hobbit",
+      "author": 5,
+      "category": 3,
+      "description": "Bilbo Baggins' adventurous quest in Middle-earth.",
+      "price": "1203.50",
+      "rating": 4.7,
+      "published_date": "1937-09-21",
+      "created_at": "2024-01-05T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 6,
+    "fields": {
+      "title": "Kafka on the Shore",
+      "author": 6,
+      "category": 5,
+      "description": "A metaphysical novel blending the surreal and real.",
+      "price": "1095.60",
+      "rating": 4.2,
+      "published_date": "2002-09-12",
+      "created_at": "2024-01-06T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 7,
+    "fields": {
+      "title": "Animal Farm",
+      "author": 2,
+      "category": 2,
+      "description": "An allegorical novella about a farm of revolting animals.",
+      "price": "746.17",
+      "rating": 4.5,
+      "published_date": "1945-08-17",
+      "created_at": "2024-01-07T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 8,
+    "fields": {
+      "title": "Emma",
+      "author": 1,
+      "category": 1,
+      "description": "A novel about youthful hubris and romantic misunderstandings.",
+      "price": "954.50",
+      "rating": 4.3,
+      "published_date": "1815-12-23",
+      "created_at": "2024-01-08T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 9,
+    "fields": {
+      "title": "The Silmarillion",
+      "author": 5,
+      "category": 3,
+      "description": "A collection of mythopoeic tales by J.R.R. Tolkien.",
+      "price": "1494.00",
+      "rating": 4.3,
+      "published_date": "1977-09-15",
+      "created_at": "2024-01-09T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.book",
+    "pk": 10,
+    "fields": {
+      "title": "Norwegian Wood",
+      "author": 6,
+      "category": 5,
+      "description": "A coming-of-age story set in 1960s Tokyo.",
+      "price": "996.00",
+      "rating": 4.1,
+      "published_date": "1987-09-04",
+      "created_at": "2024-01-10T00:00:00Z"
+    }
+  }
+]
